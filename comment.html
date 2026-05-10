@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <div class="container">
+      <div class="head"><h1>Post a comment</h1></div>
+      <div><span id="comments">0</span> comments</div>
+      <p>We are happy to hear your feedback!</p>
+      <div class="comments"></div>
+      <div class="comment box">
+         <img src="Images/moon.JPG" alt="">
+      </div>
+      <div class="content">
+         <h2>Comment as: </h2>
+      </div>
+      <input type="text" value="Anonymous" class="user">
+      <div class="comment input">
+         <input type="text" placeholder="a comment" class="usercomment">
+      </div>
+      <div class="bottom-section">
+         <div class="buttons">
+            <button type="button" class="abled" id="publish">PUBLISH</button>
+         </div>
+         <div class="notify">
+            <input type="checkbox" class="notifying">
+            <span>Notify me</span>
+         </div>
+      </div>
+      <div class="privacy">
+         <p class="policy"> The site is protected by reCAPTCHA and the Google <a href="">privacy policy</a>and <a href="">Terms of Service</a>apply</p>
+      </div>
+   </div>
+   <script>
+    "use strict";
+    const userId = {
+        name: null,
+        identity: null,
+        image: null,
+        message: null,
+        date: null,
+    }
+    const usercomment = document.querySelector(".usercomment");
+    const publishBtn = document.querySelector("#publish");
+    const comments = document.querySelector(".comments");
+    const username = document.querySelector(".user");
+    const commentCounter = document.querySelector("#comments");
+
+    function updatePublishState(){
+        if(!usercomment.value.trim()){
+            publishBtn.disabled = true;
+            publishBtn.classList.remove("abled");
+        }
+        else{
+            publishBtn.disabled = false;
+            publishBtn.classList.add("abled");
+        }
+    }
+
+    usercomment.addEventListener("input", updatePublishState);
+    updatePublishState();
+
+    function addpost(){
+      console.log("The button works!");
+      const nameValue = username.value.trim() || "Anonymous";
+      userId.name = nameValue;
+      if(!userId.name) return;
+      if(userId.name === "Anonymous"){
+         userId.identity = false;
+         userId.image = "Images/moon.JPG";
+
+      }
+      else{
+         userId.identity= true;
+         userId.image= "Images/user.JPG"
+      }
+      userId.message= usercomment.value;
+      userId.date= new Date().toLocaleString();
+      let published = 
+      `<div class="parents">
+         <img src="${userId.image}" alt="">
+         <div>
+            <h1>${userId.name}</h1>
+            <p>${userId.message}</p>
+            <div class="engagements"><img src="Images/valley.JPG" alt=""><img src="Images/tree.JPG" alt=""></div>
+         </div>
+         <span class="date">${userId.date}</span>
+         </div>`;
+         comments.innerHTML += published;
+         usercomment.value = "";
+         updatePublishState();
+         commentCounter.textContent = comments.querySelectorAll(".parents").length;
+    }
+     
+    publishBtn.addEventListener("click", addpost);
+   </script>
+</body>
+</html>
